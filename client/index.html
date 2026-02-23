@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web FPS Arena (Original)</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; }
+    #hud {
+      position: fixed; inset: 0; pointer-events: none;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #e8eef7;
+    }
+    #topbar {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px;
+      text-shadow: 0 1px 2px rgba(0,0,0,.6);
+    }
+    #center {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px; opacity: .9;
+    }
+    #bottomleft {
+      position: absolute; left: 12px; bottom: 12px;
+      font-size: 16px;
+      text-shadow: 0 1px 2px rgba(0,0,0,.7);
+    }
+    #bottomright {
+      position: absolute; right: 12px; bottom: 12px;
+      font-size: 16px;
+      text-shadow: 0 1px 2px rgba(0,0,0,.7);
+      text-align: right;
+    }
+    #overlay {
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+      background: rgba(0,0,0,.55);
+      color: #e8eef7;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    #panel {
+      width: min(520px, 92vw);
+      background: rgba(18, 24, 34, .95);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    #panel h1 { margin: 0 0 8px; font-size: 18px; }
+    #panel p { margin: 6px 0; opacity: .9; }
+    #panel input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      color: #e8eef7; outline: none;
+    }
+    #panel button {
+      margin-top: 10px; width: 100%;
+      padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.10);
+      color: #e8eef7;
+      cursor: pointer;
+    }
+    #tips { font-size: 13px; opacity: .85; }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <div id="panel">
+      <h1>Web FPS Arena (Original)</h1>
+      <p>FPS multiplayer no browser com geometria simples e rounds.</p>
+      <p id="tips">
+        Controles: WASD mover • Shift correr • Ctrl agachar • Espaço pular •
+        Click atirar • 1/2 trocar arma • R recarregar • Esc soltar mouse
+      </p>
+      <input id="name" maxlength="16" placeholder="Seu nome (opcional)" />
+      <button id="play">Entrar e Jogar</button>
+      <p id="status" style="margin-top:10px; opacity:.8;"></p>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div id="topbar">
+      <div id="roundInfo">Round -</div>
+      <div id="timer">--:--</div>
+      <div id="teamInfo">Time -</div>
+    </div>
+
+    <div id="center">+</div>
+
+    <div id="bottomleft">
+      <div id="hp">HP: 100</div>
+      <div id="alive">Status: vivo</div>
+    </div>
+
+    <div id="bottomright">
+      <div id="weapon">Arma: -</div>
+      <div id="ammo">Munição: -</div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

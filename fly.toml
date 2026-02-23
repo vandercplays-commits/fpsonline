@@ -1,0 +1,11 @@
+app = "web-fps-arena-seu-nome"
+primary_region = "gru"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 50
+    hard_limit = 80
